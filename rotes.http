@@ -10,11 +10,11 @@ Content-Type: application/json
 ###
 
 GET http://localhost:3333/locadora
-# GET http://localhost:3333/videos
+# GET http://localhost:3333/locadora
 
 ###
 
-PUT http://localhost:3333/locadora/b9bfb29f-7981-474c-b989-a293c0c341a5
+PUT http://localhost:3333/locadora/67f8bcde-0b72-4524-a6fd-2d7a2973cde7
 Content-Type: application/json
 
 {
@@ -26,6 +26,6 @@ Content-Type: application/json
 
 ###
 
-DELETE  http://localhost:3333/locadora/a94d0036-3ab2-4e15-ad00-5d3ff22783c4
+DELETE  http://localhost:3333/locadora/123
 
 

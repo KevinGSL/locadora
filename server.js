@@ -20,12 +20,13 @@ const database = new DatabaseMYSQL();
 
 // Rota para criar um novo vídeo, recebendo os dados no corpo 
 // da requisição e usando o método create do database
-server.post("/videos", async (request, reply) => {
-    const { title, description, duration } = request.body;
+server.post("/locadora", async (request, reply) => {
+    const { nome_loja, periodo_aberto, quant_filmes, funcionarios_atuais } = request.body;
     await database.create({
-        title,
-        description,
-        duration
+        nome_loja,
+        periodo_aberto,
+        quant_filmes,
+        funcionarios_atuais
     });
     console.log(await database.list());
     return reply.status(201).send();
@@ -33,25 +34,26 @@ server.post("/videos", async (request, reply) => {
 
 // Rota para listar os vídeos, com opção de busca por título 
 // usando query string e o método list do database
-server.get("/videos", async (request) => {
+server.get("/locadora", async (request) => {
     const search = request.query.search;
     console.log(search);
-    const videos = await database.list(search);
-    return videos
+    const locadora = await database.list(search);
+    return locadora
 })
 
 // Rota para atualizar um vídeo específico, recebendo o 
 // ID na URL e os dados no corpo da requisição, usando o 
 // método update do database
-server.put("/videos/:id", async (request,reply) => {
+server.put("/locadora/:id", async (request,reply) => {
 
-    const videoId = request.params.id;
-    const { title, description, duration } = request.body;
+    const locadoraId = request.params.id;
+    const { nome_loja, periodo_aberto, quant_filme, funcionarios_atuais } = request.body;
 
-    const video = await database.update(videoId, {
-        title,
-        description,
-        duration,
+    const locadora = await database.update(locadoraId, {
+        nome_loja,
+        periodo_aberto,
+        quant_filme,
+        funcionarios_atuais,
     });
 
     return reply.status(204).send();
@@ -59,9 +61,9 @@ server.put("/videos/:id", async (request,reply) => {
 
 // Rota para excluir um vídeo específico, recebendo o ID na 
 // URL e usando o método delete do database
-server.delete("/videos/:id", async (request, reply) => {
-    const videoId = request.params.id;
-    await database.delete(videoId);
+server.delete("/locadora/:id", async (request, reply) => {
+    const locadoraId = request.params.id;
+    await database.delete(locadoraId);
     return reply.status(204).send();
 })
 

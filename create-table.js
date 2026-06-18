@@ -2,7 +2,7 @@ import { sql } from "./db.js"; // Importa a conexão com o banco de dados MySQL
 
 
 const createTableQuery = `
-CREATE TABLE IF NOT EXISTS g (
+CREATE TABLE IF NOT EXISTS locadora (
     id VARCHAR(255) PRIMARY KEY,
     nome_loja VARCHAR(255),
     periodo_aberto TEXT,

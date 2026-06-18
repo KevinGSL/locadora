@@ -24,7 +24,7 @@ export class DatabaseMYSQL {
 // Criação de um novo vídeo, gerando um ID único usando randomUUID
     async create(locadora) {
         const locadoraId = randomUUID();
-        const { nome_loja, periodo_aberto,  quant_filmes, funcionarios_atuais } = locadora;
+        const { nome_loja, periodo_aberto, quant_filmes, funcionarios_atuais } = locadora;
 
         // No mysql2, passamos os valores em um array como segundo argumento
         await sql.execute(
