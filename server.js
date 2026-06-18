@@ -8,7 +8,7 @@ console.log('Variáveis de ambiente carregadas:', { PORT });
 const server = fastify();
 
 server.get('/', async (request, reply) => {
-  return { message: 'API server - Gestor de Vídeos' };
+  return { message: 'API server - Toy Story 2' };
 });
 
 

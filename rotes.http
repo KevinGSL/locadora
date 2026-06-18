@@ -1,29 +1,31 @@
-POST http://localhost:3333/videos
+POST http://localhost:3333/locadora
 Content-Type: application/json
 
 {
-    "title": "Video teste",
-    "description": "Este é o primeiro video de Node.js com MySQL",
-    "duration": 900
-}
+    "nome_loja": "ReplayLife",
+    "periodo_aberto": "O dia inteiro, exceto em feriados e Domingos",
+    "quant_filmes": 87,
+    "funcionarios_atuais": 3
+    }
 ###
 
-GET http://localhost:3333/videos
+GET http://localhost:3333/locadora
 # GET http://localhost:3333/videos
 
 ###
 
-PUT http://localhost:3333/videos/b9bfb29f-7981-474c-b989-a293c0c341a5
+PUT http://localhost:3333/locadora/b9bfb29f-7981-474c-b989-a293c0c341a5
 Content-Type: application/json
 
 {
-    "title": "Auterei este video",
-    "description": "descrição atualizada",
-    "duration": 345
+    "nome_loja": "RandomPlay",
+    "periodo_aberto": "O dia inteiro, exceto em feriados e Domingos",
+    "quant_filmes": 83,
+    "funcionarios_atuais": 2
 }
 
 ###
 
-DELETE  http://localhost:3333/videos/a94d0036-3ab2-4e15-ad00-5d3ff22783c4
+DELETE  http://localhost:3333/locadora/a94d0036-3ab2-4e15-ad00-5d3ff22783c4
 
 
